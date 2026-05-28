@@ -12,7 +12,7 @@ public class BookShelf {
         return Collections.unmodifiableList(books);
     }
 
-    public void add(String... booksToAdd) {
-        books.addAll(Arrays.asList(booksToAdd));
+    public void add(String...bookToAdd) {
+        books.addAll(Arrays.asList(bookToAdd));
     }
 }
