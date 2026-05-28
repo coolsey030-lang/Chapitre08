@@ -5,8 +5,10 @@ import java.util.List;
 
  public class BookShelf {
         public List<String> books() {
-            return Collections.emptyList();
+            return books;
         }
+        public void add (String...booktoAdd) {
+            books.addAll(Arrays.asList(booktoAdd));
     }
 
 }
