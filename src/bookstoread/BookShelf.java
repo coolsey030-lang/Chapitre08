@@ -8,17 +8,17 @@ import java.util.Comparator;
 import java.util.stream.Collectors;
 
 public class BookShelf {
-    private final List<String> books = new ArrayList<>();
+    private final List<Book> books = new ArrayList<>();
 
-    public List<String> books() {
+    public List<Book> books() {
         return Collections.unmodifiableList(books);
     }
 
-    public void add(String... booksToAdd){
+    public void add(Book... booksToAdd){
         Arrays.stream(booksToAdd).forEach(books::add);
     }
 
-    public List<String> arrange(){
+    public List<Book> arrange(){
         return books.stream().sorted().collect(Collectors.toList());
     }
 }
