@@ -5,6 +5,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Comparator;
+import java.util.stream.Collectors;
 
 public class BookShelf {
     private final List<String> books = new ArrayList<>();
@@ -18,8 +19,6 @@ public class BookShelf {
     }
 
     public List<String> arrange(){
-        return books.stream()
-                .sorted(Comparator.naturalOrder())
-                .collect(java.util.stream.Collectors.toList());
+        return books.stream().sorted().collect(Collectors.toList());
     }
 }
