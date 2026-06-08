@@ -1,725 +1,0 @@
-Chapitre 08 : TD Tests unitaires
-v2.1
-LPRGL3 PROJET INFORMATIQUE II
-1
-
-Objectifs
-· Comprendre les tests unitaires et leur importance dans le développement logiciel.
-· Maîtriser JUnit 5 pour écrire des tests unitaires efficaces en Java.
-· Appliquer le développement piloté par les tests (TDD) pour une meilleure qualité logicielle.
-· Utiliser les annotations et fonctionnalités de JUnit 5 (BeforeAll, AfterAll, etc.).
-· Intégrer les tests unitaires dans des projets Java réels.
-2
-
-Prérequis
-· Connaissance de base en Java. · Logiciels:
-­ IntelliJ IDEA ­ Java JDK 24 ­ Un éditeur de texte
-3
-
-Sommaire
-· Crash d'Ariane 5 en 1996 · Construire un logiciel de manière adéquate · L'essentiel de Junit · Développement d'une application avec JUnit
-4
-
-Crash d'Ariane 5 en 1996
-· Le coût du crash d'Ariane 5 en 1996 est estimé à environ 370 millions de dollars.
-· Ce crash est souvent cité comme l'un des échecs logiciels les plus coûteux de l'histoire, car il a été causé par une erreur de conversion de données dans un logiciel de navigation inertielle.
-5
-
-Construire un logiciel de manière adéquate
-Introduction au développement logiciel piloté par les tests
-· Les projets logiciels échouent souvent en raison de la complexité.
-· Le développement piloté par les tests (TestDriven Development TDD) est une pratique Agile pour améliorer la qualité du logiciel.
-· TDD consiste à écrire un test qui échoue avant d'écrire le code de production.
-6
-
-Construire un logiciel de manière adéquate
-Introduction au développement logiciel piloté par les tests
-· Le cycle TDD
-­ 1. Ajouter un test pour la nouvelle fonctionnalité. ­ 2. Voir le test échouer. ­ 3. Écrire suffisamment de code pour que le test
-réussisse. ­ 4. S'assurer que tous les tests précédents
-réussissent. ­ 5. Refactoriser le code. ­ 6. Répéter jusqu'à ce que la fonctionnalité soit
-terminée.
-7
-
-Construire un logiciel de manière adéquate
-Introduction au développement logiciel piloté par les tests
-· Avantages du TDD
-­ Détecter les erreurs de régression de manière automatisée.
-­ Garder la conception du système simple. ­ Fournir un retour rapide sur la progression du
-développement. ­ Augmenter la confiance des développeurs dans
-leur code.
-8
-
-Construire un logiciel de manière adéquate
-Introduction au développement logiciel piloté par les tests
-· Détecter les erreurs de régression
-­ Les tests automatisés permettent de détecter rapidement les erreurs introduites lors de modifications du code.
-­ Chaque bogue découvert entraîne l'ajout d'un nouveau test pour éviter sa réapparition.
-­ Les tests manuels sont fastidieux et peuvent manquer des cas particuliers.
-9
-
-Construire un logiciel de manière adéquate
-Introduction au développement logiciel piloté par les tests
-· Garder la conception du système simple
-­ TDD est une technique de conception autant qu'une technique de test.
-­ Le code est écrit pour satisfaire les tests, ce qui favorise un design simple et efficace.
-­ Le refactoring(ré usinage) continu améliore la conception sans modifier le comportement externe.
-10
-
-Construire un logiciel de manière adéquate
-Introduction au développement logiciel piloté par les tests
-· Refactoring et la règle du scout
-­ "Laissez toujours le terrain de camping plus propre que vous l'avez trouvé."
-­ Améliorez continuellement le code lors du refactoring.
-­ Rendez le code plus lisible, plus simple et plus facile à maintenir.
-11
-
-Construire un logiciel de manière adéquate
-Niveaux de test
-· Tests unitaires : Vérifient des composants individuels de manière isolée.
-· Tests d'intégration : Vérifient les interactions entre plusieurs composants.
-· Tests d'acceptation : Vérifient si le système répond aux attentes des utilisateurs.
-12
-
-Construire un logiciel de manière adéquate
-Niveaux de test
-· Pyramide des tests
-­ Plus de tests unitaires que de tests d'intégration ou d'acceptation.
-­ Les tests unitaires sont plus rapides et moins coûteux à exécuter.
-­ Les tests d'intégration et d'acceptation sont plus lents et plus coûteux, mais nécessaires pour valider le système dans son ensemble.
-13
-
-Construire un logiciel de manière adéquate
-Niveaux de test
-14
-
-Construire un logiciel de manière adéquate
-Avantages des tests unitaires
-· Déterminent les spécifications en clarifiant le comportement attendu du code.
-· Permettent une détection précoce des erreurs, réduisant ainsi les coûts de correction.
-· Facilitent la maintenance en aidant à comprendre le code existant.
-· Améliorent la conception en encourageant un code modulaire et testable.
-15
-
-Construire un logiciel de manière adéquate
-Caractéristiques des bons tests unitaires
-· Lisibles : Faciles à comprendre et à interpréter. · Rapides : S'exécutent en quelques secondes
-pour un retour rapide. · Indépendants et isolés : Ne dépendent pas de
-l'ordre d'exécution ni d'autres tests. · Corrects : Font ce qu'ils sont censés faire.
-16
-
-Construire un logiciel de manière adéquate
-Caractéristiques des bons tests unitaires
-· Indépendants de l'environnement : Peuvent être exécutés sur n'importe quelle machine.
-· Répétables : Produisent toujours le même résultat lorsqu'ils sont exécutés.
-· Automatisés : Intégrés dans le processus de construction pour une exécution régulière.
-17
-
-Construire un logiciel de manière adéquate
-Introduction à JUnit
-· Framework de test unitaire populaire pour Java.
-· Développé par Kent Beck et Erich Gamma. · Basé sur SUnit, un framework de test unitaire
-pour Smalltalk. · Première version publiée en 1997. · Devenu un standard de facto pour les tests
-unitaires en Java.
-18
-
-Construire un logiciel de manière adéquate
-Introduction à JUnit
-· JUnit 5
-­ Réécriture complète de JUnit en Java 8. ­ Composé de trois sous-projets :
-· JUnit Platform : Fondation pour lancer des frameworks de test JVM.
-· JUnit Jupiter : Nouveau modèle de programmation pour écrire des tests.
-· JUnit Vintage : Moteur pour exécuter les tests JUnit 3 et JUnit 4.
-19
-
-Construire un logiciel de manière adéquate
-Introduction à JUnit
-· Architecture de JUnit 5
-­ Remplace le concept de "runners" par des "engines".
-­ Permet d'exécuter des tests écrits avec différentes versions de JUnit.
-­ Les outils de construction utilisent l'API de lancement.
-­ Les tests dépendent de l'API JUnit 5.
-20
-
-Construire un logiciel de manière adéquate
-Introduction à JUnit
-· Modules principaux de JUnit 5
-­ junit-jupiter-api : Définit l'API pour écrire des tests.
-­ junit-platform-launcher : Définit l'API de lancement pour les outils externes.
-­ junit-platform-engine : Fournit l'API pour écrire des moteurs de test personnalisés.
-­ junit-jupiter-engine : Implémentation du moteur pour JUnit 5.
-21
-
-Construire un logiciel de manière adéquate
-Introduction à JUnit
-­ junit-vintage-engine : Implémentation du moteur pour JUnit 3 et JUnit 4.
-­ junit-platform-commons : Contient des utilitaires communs.
-­ junit-platform-console : Fournit un lanceur de console autonome.
-­ junit-platform-gradle-plugin : Plug-in Gradle pour exécuter des tests JUnit 5.
-­ junit-platform-surefire-provider : Fournit l'intégration Maven pour JUnit 5.
-22
-
-Construire un logiciel de manière adéquate
-Configuration du projet
-· Créer un projet Java nommé Chapitre08. · Créer un dépôt Git, utiliser JDK 24 et Build System
-IntelliJ. · Créer la classe BookShelf dans le package bookstoread.
-package bookstoread; import java.util.Collections; import java.util.List; public class BookShelf {
-public List<String> books() { return Collections.emptyList();
-} }
-23
-
-Construire un logiciel de manière adéquate
-Premier test avec Junit
-· Effectuer un premier commit. · Créez la classe BookShelfSpec dans le
-package bookstoread. · Ajouter les librairies manquantes en suivant
-l'assistant de l'EDI. · Exécutez ce test. · Effectuerz un commit.
-24
-
-L'essentiel de Junit
-Les assertions
-· Les assertions JUnit sont des méthodes statiques utilisées pour vérifier le comportement attendu dans les tests.
-· Chaque assertion teste si une condition donnée est vraie ou fausse.
-· Si une condition n'est pas vraie, un échec de test est signalé.
-· Toutes les assertions JUnit 5 sont définies dans la classe org.junit.jupiter.api.Assertions.
-25
-
-L'essentiel de Junit
-Les assertions
-· JUnit 5 a moins d'assertions intégrées que JUnit 4.
-· Il est recommandé d'utiliser des bibliothèques tierces comme AssertJ ou Hamcrest pour des assertions plus lisibles.
-26
-
-L'essentiel de Junit
-Les assertions
-
-Méthode d'Assertion Fonction
-
-assertTrue
-
-Vérifie que la condition est vraie
-
-assertFalse
-
-Vérifie que la condition est fausse
-
-assertNull
-
-Vérifie que l'objet est nul
-
-assertNotNull
-
-Vérifie que l'objet n'est pas nul
-
-assertEquals
-
-Vérifie que les valeurs attendue et réelle sont égales
-
-assertNotEquals Vérifie que les valeurs attendue et réelle ne sont pas égales
-
-assertArrayEquals Vérifie que les tableaux attendus et réels sont égaux
-
-assertSame
-
-Vérifie que les objets attendus et réels font référence au même objet
-
-assertNotSame
-
-Vérifie que les objets attendus et réels ne font pas référence au même objet
-
-27
-
-L'essentiel de Junit
-Les assertions
-· JUnit 5 a une méthode fail pour faire échouer un test avec un message d'erreur.
-· fail a une variante surchargée qui prend un fournisseur (supplier).
-@Test void thisTestShouldFail() {
-fail(() -> "This test should fail"); }
-28
-
-L'essentiel de Junit
-Les assertions
-· JUnit 5 fournit assertThrows pour affirmer les exceptions.
-· assertThrows vérifie si un exécutable lance une exception du type attendu.
-assertThrows(Class<? extends Throwable> expectedType,Executable executable)
-· Regrouper les Assertions · JUnit est conçu pour fonctionner avec de nombreux
-petits tests.
-29
-
-L'essentiel de Junit
-Les assertions
-· Chaque test est exécuté dans une instance distincte de la classe de test.
-· Le code de configuration partagé est plus naturel entre les tests.
-· JUnit recommande une seule assertion par test (un seul comportement testé).
-· assertAll permet de regrouper plusieurs assertions liées et de les exécuter comme une seule.
-· Chaque assertion est spécifiée comme une expression lambda.
-30
-
-L'essentiel de Junit
-Les assertions · En cas d'échec, assertAll signale toutes les assertions
-individuelles qui ont échoué. · Un argument optionnel (chaîne de caractères) peut
-être utilisé comme en-tête pour les exceptions. · Exemple
-31
-
-L'essentiel de Junit
-Les assertions
-· Erreur ou échec · JUnit distingue les
-erreurs des échecs. · Un test échoue si
-une assertion n'est pas satisfaite. · Une erreur se produit si le test lève une exception inattendue.
-32
-
-L'essentiel de Junit
-Le cycle de vie d'un test JUnit
-· Le cycle de vie d'un test JUnit comprend trois phases: configuration, exécution et nettoyage.
-· JUnit fournit deux niveaux de configuration: au niveau de la classe et au niveau du test individuel.
-· La vérification des résultats fait partie de la phase d'exécution du test.
-· Le nettoyage peut être effectué au niveau de la classe ou au niveau du test individuel.
-· L'API JUnit fournit des annotations pour gérer la configuration et le nettoyage des tests.
-33
-
-L'essentiel de Junit
-Le cycle de vie d'un test JUnit
-34
-
-L'essentiel de Junit
-Le cycle de vie d'un test JUnit
-· @BeforeAll · Utilisée pour l'initialisation unique de tous les cas
-de test d'une classe. · La méthode annotée doit être statique et non privée. · Elle est souvent utilisée pour créer des objets
-coûteux (ex: connexion à une base de données). · Le travail effectué dans @BeforeAll peut être déplacé
-dans @BeforeEach, mais cela peut augmenter le temps d'exécution global des tests.
-35
-
-L'essentiel de Junit
-Le cycle de vie d'un test JUnit
-· L'annotation a un comportement hérité : les méthodes @BeforeAll de la superclasse sont exécutées avant celles de la classe de test.
-· @BeforeEach · Utilisée pour l'initialisation avant chaque test
-individuel. · Les objets créés sont spécifiques à chaque test,
-évitant les effets secondaires entre tests. · L'ordre d'exécution des méthodes @BeforeEach
-n'est pas garanti.
-36
-
-L'essentiel de Junit
-Le cycle de vie d'un test JUnit
-· Les méthodes @BeforeEach de la superclasse ou de l'interface sont exécutées avant celles de la classe de test.
-· @AfterEach · Utilisée pour le nettoyage après chaque test
-individuel. · La méthode annotée doit être statique et non privée. · Les méthodes @AfterEach de la superclasse ou de
-l'interface sont exécutées après celles de la classe de test.
-37
-
-L'essentiel de Junit
-Le cycle de vie d'un test JUnit · @AfterAll · L'annotation @AfterAll est utilisée pour le
-nettoyage unique après l'exécution de tous les cas de test. · Elle a également un comportement hérité similaire à @BeforeAll.
-38
-
-Développement d'une application avec JUnit
-Première fonctionnalité
-· Première fonctionnalité : Ajouter plusieurs livres à une étagère
-· Objectif : Permettre à l'utilisateur d'ajouter plusieurs livres à son étagère virtuelle.
-· Tests unitaires :
-­ Vérifier que l'étagère est vide initialement. ­ Vérifier que l'étagère contient deux livres après
-l'ajout de deux livres.
-39
-
-Développement d'une application avec JUnit
-Première fonctionnalité
-· Écrire un test qui échoue
-­ Premier cas de test déjà écrit ­ Deuxième cas de test : vérification de l'ajout de
-deux livres ­ Utilisation de String pour représenter les livres
-(simplicité) ­ Décision ultérieure sur l'objet "livre"
-40
-
-Développement d'une application avec JUnit
-Première fonctionnalité
-· Cas de test : ajout de deux livres à l'objet BookShelf
-· Appel de la méthode add · Nécessité de définir la méthode add dans la
-classe BookShelf pour la compilation
-public void add(String book) {
-}
-41
-
-Développement d'une application avec JUnit
-Première fonctionnalité
-· Compilation réussie après l'ajout de add() à la classe BookShelf
-· Échec du cas de test bookshelfContainsTwoBooksWhenTwoBooks Added
-· Succès du cas de test précédent. · Importance de réexécuter tous les tests à
-chaque modification.
-42
-
-Développement d'une application avec JUnit
-Première fonctionnalité
-· Vérification continue du bon fonctionnement des tests précédents.
-· Faire passer le test · Quelles modifications effectuer pour faire
-passer le cas de test? · Les modifications ici.
-43
-
-Développement d'une application avec JUnit
-Première fonctionnalité
-· Dans le code précédent, nous avons :
-­ 1. créé une variable d'instance books de type List<String> pour stocker les livres.
-­ 2. modifié la méthode books pour retourner la variable d'instance books.
-­ 3. implémenté la méthode add en ajoutant bookToAdd à la liste books.
-· Exécutez le cas de test et cette fois, le test réussira.
-· Effectuer un commit.
-44
-
-Développement d'une application avec JUnit
-Première fonctionnalité
-· Refactorisation du code
-­ Deux tests réussis ­ Amélioration possible ?
-· Ajout de plusieurs livres à la fois
-­ Modification de la méthode add pour accepter un vararg
-­ Utilisation de vararg pour remplacer l'argument String simple
-45
-
-Développement d'une application avec JUnit
-Première fonctionnalité
-public void add(String... booksToAdd) { Arrays.stream(booksToAdd).forEach(book ->
-books.add(book)); }
-· Utilisation de Arrays.stream et forEach pour ajouter les livres
-· Conversion de booksToAdd en Stream<String> · Ajout de chaque livre à la collection books via
-forEach
-46
-
-Développement d'une application avec JUnit
-Première fonctionnalité
-· Pour une meilleure lisibilité et des performances accrues, nous privilégions l'API standard des collections.
-· Ce refactoring remplace le parcours manuel par une méthode atomique optimisée, facilitant ainsi la maintenance du code.
-public void add(String... booksToAdd) { books.addAll(Arrays.asList(booksToAdd));
-}
-47
-
-Développement d'une application avec JUnit
-Première fonctionnalité
-· Réexécuter les tests pour vérifier que tous passent toujours.
-· La refactorisation ne doit pas modifier le comportement du programme.
-· Effectuer un commit. · Écrire des tests basés sur le comportement
-attendu, pas sur l'implémentation interne. · Les tests doivent documenter le comportement
-attendu et non l'implémentation.
-48
-
-Développement d'une application avec JUnit
-Première fonctionnalité
-· Réécrire le cas de test pour passer plusieurs livres en un seul appel de méthode.
-@Test void bookshelfContainsTwoBooksWhenTwoBooksAdded() {
-BookShelf shelf = new BookShelf(); shelf.add("Effective Java", "Code Complete"); List<String> books = shelf.books(); assertEquals(2, books.size(), () -> "BookShelf should have two books."); }
-49
-
-Développement d'une application avec JUnit
-Première fonctionnalité
-· Exécutez à nouveau les tests. · Ils devraient toujours être verts. · Effectuer un commit.
-50
-
-Développement d'une application avec JUnit
-Première fonctionnalité
-· Tests des scénarios d'exception
-­ Fonctionnalité implémentée ­ Ajout de tests pour les situations exceptionnelles ­ Test du scénario d'appel de la méthode add sans
-argument sur une étagère vide. ­ Attendu : une étagère vide
-51
-
-Développement d'une application avec JUnit
-Première fonctionnalité
-@Test public void emptyBookShelfWhenAddIsCalledWithoutBooks() {
-BookShelf shelf = new BookShelf(); shelf.add(); List<String> books = shelf.books(); assertTrue(books.isEmpty(), () -> "BookShelf should be empty."); }
-· Tous les tests passent-ils toujours? · Effectuer un commit.
-52
-
-Développement d'une application avec JUnit
-Première fonctionnalité
-· Assurance que l'appel de add sans paramètres ne pose pas de problème
-· Dernier cas de test : vérifier que le client ne peut pas modifier la collection books retournée par la méthode books.
-· Test de l'immuabilité de la collection de livres
-53
-
-Développement d'une application avec JUnit
-Première fonctionnalité
-· Ajout de livres à l'étagère · Attente d'une
-UnsupportedOperationException · Échec du test si aucune exception n'est levée · Le code ici
-54
-
-Développement d'une application avec JUnit
-Première fonctionnalité
-· Le test échoue car la collection books est modifiable.
-· Modification de la méthode books pour retourner une liste immuable.
-· Utilisation de Collections.unmodifiableList
-public List<String> books() { return Collections.unmodifiableList(books);
-}
-· Tous les tests passent maintenant.
-· Effectuer un commit.
-55
-
-Développement d'une application avec JUnit
-Première fonctionnalité
-· Utilisation de @BeforeEach · Élimination de la duplication du code
-d'initialisation des tests. · Extraction du code dans une méthode
-annotée avec @BeforeEach. · Exécution de la méthode avant chaque test · Les modifications ici
-56
-
-Développement d'une application avec JUnit
-Première fonctionnalité
-· Vérifier que tous les tests précédents réussissent.
-· Effectuer un commit.
-57
-
-Développement d'une application avec JUnit
-Seconde fonctionnalité
-· Nouvelle fonctionnalité : organiser les livres selon des critères
-· Critères possibles : nom, auteur, date de publication, combinaison
-· Début du développement : tri lexicographique par titre
-58
-
-Développement d'une application avec JUnit
-Seconde fonctionnalité
-· Écriture d'un cas de test qui échoue · Le code du test ici · Code non compilable car la méthode arrange
-n'est pas définie. · Ajout de la méthode arrange à BookShelf pour
-la compilation.
-59
-
-Développement d'une application avec JUnit
-Seconde fonctionnalité
-public List<String> arrange() { return null;
-}
-· Exécution des tests : le nouveau test échoue · Faire passer le test · Retourner une collection de livres triée pour
-réussir le cas de test.
-public List<String> arrange() { books.sort(Comparator.naturalOrder()); return books;
-}
-60
-
-Développement d'une application avec JUnit
-Seconde fonctionnalité
-· Tous les tests devraient passer après cette modification.
-· Effectuer un commit · Problème : le tri modifie la collection sous-
-jacente. · La méthode books retourne également la
-collection triée. · Objectif : préserver l'ordre d'insertion pour la
-méthode books.
-61
-
-Développement d'une application avec JUnit
-Seconde fonctionnalité
-· Nouveau test pour vérifier l'ordre d'insertion. · Le code ici · Ce cas de test échouera. · Comment corriger ?
-62
-
-Développement d'une application avec JUnit
-Seconde fonctionnalité
-public List<String> arrange() { return books.stream().sorted().collect(Collectors.toList());
-}
-· Effectuer un commit · Refactorisation · Modèle actuel des livres: simple String · Besoin de capturer différents attributs (auteur,
-date, etc.) · Création d'une nouvelle classe Book.
-63
-
-Développement d'une application avec JUnit
-Seconde fonctionnalité
-· Modifier da la classe BookShelf. · Modifier également les tests
-­ Utilisation de la classe Book au lieu de String ­ Extraction des livres utilisés dans chaque test ­ Les livres créés dans l'initialisation des tests:
-effectiveJava = new Book("Effective Java", "Joshua Bloch", LocalDate.of(2008, Month.MAY, 8)); codeComplete = new Book("Code Complete", "Steve McConnel", LocalDate.of(2004, Month.JUNE, 9)); mythicalManMonth = new Book("The Mythical Man-Month", "Frederick Phillips Brooks", LocalDate.of(1975, Month.JANUARY, 1));
-64
-
-Développement d'une application avec JUnit
-Seconde fonctionnalité
-· Relancer les tests. · Il y a des erreurs et un message d'erreur:
-­ java.lang.ClassCastException: class bookstoread.Book cannot be cast to class java.lang.Comparable (bookstoread.Book is in unnamed module of loader 'app'; java.lang.Comparable is in module java.base of loader 'bootstrap') ...
-· Pourquoi ces erreurs ?
-65
-
-Développement d'une application avec JUnit
-Seconde fonctionnalité
-· La classe Book doit implémenter l'interface Comparable pour être triée.
-· compareTo(Book that) est la méthode à implémenter pour définir l'ordre de tri.
-public class Book implements Comparable<Book>{ ...
-public int compareTo(Book that) { return this.title.compareTo(that.title);
-}}
-66
-
-Développement d'une application avec JUnit
-Seconde fonctionnalité
-· Dans l'exemple, les livres sont triés par titre. · Après cette modification, les tests de tri
-réussissent. · Effectuer un commit · Un nouveau cas de test peut être ajouté pour
-permettre à l'utilisateur de spécifier un autre critère de tri. · Le code ici
-67
-
-Développement d'une application avec JUnit
-Seconde fonctionnalité
-· Le code ne compile pas car la méthode arrange ne prend pas en charge le tri personnalisé.
-· Une nouvelle méthode prenant en compte un critère de tri (Comparator) doit être ajoutée.
-· L'ancienne méthode arrange sera conservée pour le tri naturel (par titre).
-68
-
-Développement d'une application avec JUnit
-Seconde fonctionnalité
-public List<Book> arrange() { return books.stream().sorted().collect(Collectors.toList()); } public List<Book> arrange(Comparator<Book> criteria) { return null; }
-· Le code compile mais le nouveau cas de test échoue. · Il faut modifier le code pour que le test passe.
-69
-
-Développement d'une application avec JUnit
-Seconde fonctionnalité
-public List<Book> arrange() { return books.stream().sorted().collect(Collectors.toList());
-} public List<Book> arrange(Comparator<Book> criteria) {
-return books.stream().sorted(criteria).collect(Collectors.toList()); }
-· Exécuter à nouveau les tests, tous les cas devraient passer.
-· Effectuer un commit.
-70
-
-Développement d'une application avec JUnit
-Seconde fonctionnalité
-· Le code peut être amélioré en éliminant la duplication dans les méthodes arrange.
-· Une refactorisation du code est possible.
-public List<Book> arrange() { return arrange(Comparator.naturalOrder());
-}
-public List<Book> arrange(Comparator<Book> criteria) { return books.stream().sorted(criteria).collect(Collectors.toList());
-}
-71
-
-Développement d'une application avec JUnit
-Seconde fonctionnalité
-· Les tests sont à nouveau validés. · Effectuer un commit. · Un nouveau cas de test pour trier par date de
-publication peut être ajouté.
-72
-
-Développement d'une application avec JUnit
-Seconde fonctionnalité
-· Exercice 1 cas de test trier par date (Noté?) · Vous avez 48h pour écrire le cas de test pour tester le
-tri par date de publication. · Exécutez le test et effectuez un commit. · Constatez que tous les tests passent. · Assurez vous qu'il n y a aucun message d'avertissement
-dans l'IDE ni de messages d'erreurs. · Commentez le code intelligemment et utilisez le fichier
-README.md de GitHub. · Publiez votre projet java COMPLET sur GitHub et
-partagez le lien sur la plateforme.
-73
-
-Développement d'une application avec JUnit
-Tests désactivés
-· L'annotation @Disabled permet d'ignorer l'exécution de tests cassés pour des raisons valides.
-· Si un test ou une classe est marqué avec @Disabled, JUnit ne l'exécutera pas.
-· Un paramètre optionnel (chaîne de caractères) peut être utilisé pour afficher un message lors de l'ignorance du test.
-74
-
-Développement d'une application avec JUnit
-Tests désactivés
-· JUnit affiche des statistiques sur les tests ignorés, échoués et exécutés.
-· Il est préférable d'utiliser @Disabled plutôt que de supprimer le test ou l'annotation @Test.
-· @Disabled permet d'ignorer l'exécution tout en conservant le test dans les statistiques.
-75
-
-Développement d'une application avec JUnit
-AssertJ
-· Bibliothèque d'assertions tierce pour JUnit 5. · Améliorer la lisibilité et la maintenance des
-tests unitaires. · API riche et expressive pour vérifier
-différents aspects du code. · Remplace Hamcrest, qui était intégrée dans
-les versions précédentes de JUnit.
-76
-
-Développement d'une application avec JUnit
-AssertJ
-· Problème avec les assertions JUnit :
-­ Comparaison de collections pour vérifier l'ordre, mais pas la validité du tri selon un comparateur.
-· Solution avec AssertJ :
-­ assertThat(books).isSortedAccordingTo(reversed) : Vérifie si la liste est triée selon le comparateur fourni.
-77
-
-Développement d'une application avec JUnit
-Utiliser @DisplayName
-· Nommage des cas de test : aspect important pour comprendre les échecs sans lire le code.
-· Lisibilité : primordiale pour les tests unitaires, encore plus que pour le code de production.
-· @DisplayName : annotation permettant de donner des noms descriptifs aux tests.
-78
-
-Développement d'une application avec JUnit
-Utiliser @DisplayName
-· Exemple d'utilisation :
-@Test @DisplayName("La bibliothèque est organisée lexicographiquement par titre de livre") void bookshelfArrangedByBookTitle() { /* ... */ }
-· Résultat : Un rapport de test plus clair et informatif en cas d'échec.
-79
-
-Développement d'une application avec JUnit
-Troisième fonctionnalité
-· Troisième fonctionnalité : Grouper les livres · Objectif : Permettre de grouper les livres par
-année de publication, puis selon d'autres critères définis par l'utilisateur. · Tests unitaires : Vérifier le regroupement correct des livres selon différents critères.
-80
-
-Développement d'une application avec JUnit
-Troisième fonctionnalité
-· Écrire un test qui échoue · Fonctionnalité : Grouper les livres par année
-de publication. · Critères : Initialement par année de
-publication, puis personnalisables. · Test unitaire : Vérifier le regroupement correct
-par année de publication.
-81
-
-Développement d'une application avec JUnit
-Troisième fonctionnalité
-· groupByPublicationYear() : Méthode à implémenter pour le regroupement.
-· Utilisation de assertThat pour vérifier les résultats du regroupement.
-· Le code ici · Ajouter un nouveau livre aux tests. · Installer AssertJ à partir des informations sur
-https://mvnrepository.com/. · Télécharger le fichier jar et ajouter le aux
-librairies du projet.
-82
-
-Développement d'une application avec JUnit
-Troisième fonctionnalité
-· Le code ne compile pas car la méthode groupByPublicationYear() n'existe pas encore.
-· Ajout de la méthode groupByPublicationYear() qui retourne null pour l'instant.
-public Map<Year, List<Book>> groupByPublicationYear() { return null;
-}
-83
-
-Développement d'une application avec JUnit
-Troisième fonctionnalité
-· Le code compile maintenant, mais l'implémentation de la méthode reste à faire.
-· Réussir le test · Utilisation de groupingBy pour grouper les
-livres par année de publication.
-public Map<Year, List<Book>> groupByPublicationYear() { return books.stream().collect(Collectors.groupingBy(book ->
-Year.of(book.getPublishedOn().getYear()))); }
-84
-
-Développement d'une application avec JUnit
-Troisième fonctionnalité
-· Succès de tous les tests après l'implémentation.
-· Effectuer un commit. · Amélioration et refactorisation du code · Rendre le code plus générique pour permettre
-aux clients de spécifier leurs propres critères de regroupement. · Améliorer la flexibilité et l'extensibilité de l'API.
-85
-
-Développement d'une application avec JUnit
-Troisième fonctionnalité
-· Écrire un cas de test pour le regroupement basé sur différents critères.
-· Le code ici. · Le code ne compilera pas car la méthode
-groupBy n'existe pas.
-public <K> Map<K, List<Book>> groupBy(Function<Book, K> fx) { return books.stream().collect(Collectors.groupingBy(fx));
-}
-86
-
-Développement d'une application avec JUnit
-Troisième fonctionnalité
-· Tous les tests réussissent après cette implémentation.
-· Effectuer un commit. · Refactorisation de groupByPublicationYear()
-pour utiliser la méthode générique groupBy(). · Cette refactorisation permet d'éviter la
-duplication de code et d'améliorer la maintenabilité.
-87
-
-Développement d'une application avec JUnit
-Troisième fonctionnalité
-public Map<Year, List<Book>> groupByPublicationYear() { return this.groupBy(book ->
-Year.of(book.getPublishedOn().getYear())); }
-· Tous les tests doivent réussir. · Effectuer un commit.
-88
-
-Développement d'une application avec JUnit
-Tests imbriqués(@Nested)
-· Regroupement logique des cas de test dans des classes internes statiques.
-· Chaque classe interne a son propre cycle de vie et peut être annotée avec @DisplayName.
-· Permet une organisation hiérarchique des tests sans limite de niveaux d'imbrication.
-· Exemple de code ici.
-89
-
-Développement d'une application avec JUnit
-Tests imbriqués(@Nested)
-· Exemple d'affichage après exécution.
-90
-
-Questions de fin de chapitre
-· A traiter sur la plateforme en ligne.
-91
-
-Questions de codage
-· A traiter sur la plateforme en ligne.
-92
-
-Contrôle des acquis
-· A traiter sur la plateforme en ligne.
-93
-
-
